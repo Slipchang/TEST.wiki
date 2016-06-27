@@ -111,6 +111,35 @@ Namespace Database.Model
 
     End Class
 End Namespace
+
+Namespace Database.Adapter
+    Public Class T_IST_CONNECTION
+        Public Shared Function GetModelList(ByVal db As DBAccess, ByVal whereStr As String) As List(Of Model.T_IST_CONNECTION)
+            Dim rtn = New List(Of Model.T_IST_CONNECTION)()
+
+            Dim ds = db.GetDSByTableNameAndWhere("T_IST_CONNECTION", whereStr)
+
+            For Each dt As DataTable In ds.Tables
+                For Each row As DataRow In dt.Rows
+                    Dim model = New Model.T_IST_CONNECTION()
+
+                    model._CONNECTION_NO.Value = Convert.ToString(row("CONNECTION_NO"))
+                    model._USER_ID.Value = Convert.ToString(row("USER_ID"))
+                    model._PASSWORD.Value = Convert.ToString(row("PASSWORD"))
+                    model._DATA_SOURCE.Value = Convert.ToString(row("DATA_SOURCE"))
+                    model._INS_USER.Value = Convert.ToString(row("INS_USER"))
+                    model._INS_DATE.Value = Convert.ToString(row("INS_DATE"))
+
+                    rtn.Add(model)
+                Next
+            Next
+
+            Return rtn
+        End Function
+    End Class
+End Namespace
+
+
 Imports System.Configuration
 Imports System.Reflection
 Imports System.Text
